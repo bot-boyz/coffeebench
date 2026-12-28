@@ -56,7 +56,7 @@ def main() -> None:
     x = lambda r: max(r["usd_per_recipe"] * 1000, floor)  # noqa: E731
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11})
-    fig, ax = plt.subplots(figsize=(12, 7), dpi=200)
+    fig, ax = plt.subplots(figsize=(12, 7.4), dpi=200)
     for k, (color, marker, label) in KIND.items():
         pts = [r for r in rows if kind(r) == k]
         ax.scatter([x(r) for r in pts], [r["overall"] for r in pts], s=110 if k == "ours" else 80, c=color, marker=marker,
@@ -97,11 +97,11 @@ def main() -> None:
     for s in ("left", "bottom"):
         ax.spines[s].set_color("#bdbdbd")
     ax.tick_params(colors=INK2)
-    ax.legend(loc="upper right", frameon=False, fontsize=10, bbox_to_anchor=(1, 0.93))
+    ax.legend(loc="upper center", frameon=False, fontsize=10, ncol=4, bbox_to_anchor=(0.5, -0.09))
     ax.set_title("CoffeeBench: pour-over recipe quality vs cost", loc="left", fontsize=15, color=INK, pad=14)
     if args.note:
         fig.text(0.01, 0.01, args.note, fontsize=8.5, color=INK2, ha="left", va="bottom")
-    fig.tight_layout(rect=(0, 0.04 if args.note else 0, 1, 1))
+    fig.tight_layout(rect=(0, 0.06 if args.note else 0.04, 1, 1))
     for ext in ("png", "svg"):
         fig.savefig(HERE / f"{args.split}.{ext}", facecolor="white")
 
