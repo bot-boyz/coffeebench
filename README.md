@@ -107,7 +107,7 @@ To redraw the chart: `uv run --group chart python leaderboard/pareto_chart.py`.
 
 ## Our fine-tunes
 
-"(private)" fine-tunes were trained with additional sources whose terms don't allow releasing the weights. "(public)" fine-tunes were trained only on sources that do. The weights are on Hugging Face:
+"(private)" fine-tunes were trained with additional sources whose terms don't allow releasing the weights. "(public)" fine-tunes were trained only on sources that do, and their weights are on Hugging Face:
 
 - [bot-boyz/coffeebench-glimmer](https://huggingface.co/bot-boyz/coffeebench-glimmer)
 - [bot-boyz/coffeebench-deepseek-flash](https://huggingface.co/bot-boyz/coffeebench-deepseek-flash)
